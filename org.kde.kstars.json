@@ -630,6 +630,10 @@
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi/archive/refs/tags/v$version.tar.gz"
                     }
+                },
+                {
+                    "type": "patch",
+                    "path": "indi-2.2.6-master.patch"
                 }
             ]
         },
@@ -639,7 +643,8 @@
             "config-opts": [
                 "-DBUILD_LIBS=ON",
                 "-DINDI_INSTALL_UDEV_RULES=OFF",
-                "-DINDI_INSTALL_FIRMWARE=OFF"
+                "-DINDI_INSTALL_FIRMWARE=OFF",
+                "-DSBIG_INSTALL_FPGA_DATA=ON"
             ],
             "sources": [
                 {
@@ -652,6 +657,28 @@
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v$version.tar.gz"
                     }
+                },
+                {
+                    "type": "patch",
+                    "path": "indi-3rdparty-2.2.6-master.patch"
+                },
+                {
+                    "type": "file",
+                    "only-arches": [
+                        "x86_64"
+                    ],
+                    "url": "https://raw.githubusercontent.com/indilib/indi-3rdparty/aea4ed76a791f7b70e8b44e9b43c89d6deb68837/libplayerone/x64/libPlayerOneCamera.bin",
+                    "sha256": "62ec992956479e41320822130a02a1ed5b416e25cede08a5a742edd5778757c9",
+                    "dest": "libplayerone/x64"
+                },
+                {
+                    "type": "file",
+                    "only-arches": [
+                        "aarch64"
+                    ],
+                    "url": "https://raw.githubusercontent.com/indilib/indi-3rdparty/aea4ed76a791f7b70e8b44e9b43c89d6deb68837/libplayerone/armv8/libPlayerOneCamera.bin",
+                    "sha256": "7b56f845485e311eb92348b9115b0ed94d303513261d728e996bf8531e0e1735",
+                    "dest": "libplayerone/armv8"
                 }
             ]
         },
@@ -678,6 +705,10 @@
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v$version.tar.gz"
                     }
+                },
+                {
+                    "type": "patch",
+                    "path": "indi-3rdparty-2.2.6-master.patch"
                 }
             ]
         },
