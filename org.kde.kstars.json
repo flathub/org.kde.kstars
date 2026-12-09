@@ -622,18 +622,14 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "146048008070dc5f66b9dc16d12b2fb1b83977ad51120531382585bc134885eb",
+                    "url": "https://github.com/indilib/indi/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "d256c88cf0fb8e44d378fe29adbc994444759b93d1c2ce3543fb9aece92b0ebc",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 6838,
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi/archive/refs/tags/v$version.tar.gz"
                     }
-                },
-                {
-                    "type": "patch",
-                    "path": "indi-2.2.6-master.patch"
                 }
             ]
         },
@@ -649,36 +645,14 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f",
+                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 242076,
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v$version.tar.gz"
                     }
-                },
-                {
-                    "type": "patch",
-                    "path": "indi-3rdparty-2.2.6-master.patch"
-                },
-                {
-                    "type": "file",
-                    "only-arches": [
-                        "x86_64"
-                    ],
-                    "url": "https://raw.githubusercontent.com/indilib/indi-3rdparty/aea4ed76a791f7b70e8b44e9b43c89d6deb68837/libplayerone/x64/libPlayerOneCamera.bin",
-                    "sha256": "62ec992956479e41320822130a02a1ed5b416e25cede08a5a742edd5778757c9",
-                    "dest": "libplayerone/x64"
-                },
-                {
-                    "type": "file",
-                    "only-arches": [
-                        "aarch64"
-                    ],
-                    "url": "https://raw.githubusercontent.com/indilib/indi-3rdparty/aea4ed76a791f7b70e8b44e9b43c89d6deb68837/libplayerone/armv8/libPlayerOneCamera.bin",
-                    "sha256": "7b56f845485e311eb92348b9115b0ed94d303513261d728e996bf8531e0e1735",
-                    "dest": "libplayerone/armv8"
                 }
             ]
         },
@@ -697,18 +671,14 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f",
+                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 242076,
                         "stable-only": true,
                         "url-template": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v$version.tar.gz"
                     }
-                },
-                {
-                    "type": "patch",
-                    "path": "indi-3rdparty-2.2.6-master.patch"
                 }
             ]
         },
