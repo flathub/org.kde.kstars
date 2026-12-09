@@ -622,8 +622,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "146048008070dc5f66b9dc16d12b2fb1b83977ad51120531382585bc134885eb",
+                    "url": "https://github.com/indilib/indi/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "d256c88cf0fb8e44d378fe29adbc994444759b93d1c2ce3543fb9aece92b0ebc",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 6838,
@@ -639,13 +639,14 @@
             "config-opts": [
                 "-DBUILD_LIBS=ON",
                 "-DINDI_INSTALL_UDEV_RULES=OFF",
-                "-DINDI_INSTALL_FIRMWARE=OFF"
+                "-DINDI_INSTALL_FIRMWARE=OFF",
+                "-DSBIG_INSTALL_FPGA_DATA=ON"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f",
+                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 242076,
@@ -670,8 +671,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.tar.gz",
-                    "sha256": "4184de834c0b81ade5ffbb7cb9627641db8bdff72f840deac2db1c75b8794e7f",
+                    "url": "https://github.com/indilib/indi-3rdparty/archive/refs/tags/v2.2.6.1.tar.gz",
+                    "sha256": "3576a773f50dfc22ac1392d64ac4c3e70641eecbc9895784fd738a4b104291df",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 242076,

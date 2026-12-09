@@ -1,6 +1,426 @@
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/CMakeLists.txt kstars/kstars/CMakeLists.txt
+--- kstars_stable/kstars/CMakeLists.txt	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/CMakeLists.txt	2026-12-09 08:37:29.199388438 +0000
+@@ -397,6 +397,7 @@
+             ekos/align/polaralign.cpp
+             ekos/align/rotations.cpp
+             ekos/align/mountmodel.cpp
++            ekos/align/paccorrectionplanner.cpp
+             ekos/align/polaralignmentassistant.cpp
+             ekos/align/manualrotator.cpp
+             ekos/align/polaralignwidget.cpp
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/data/cameradata/QHY_CCD_600C.xml kstars/kstars/data/cameradata/QHY_CCD_600C.xml
+--- kstars_stable/kstars/data/cameradata/QHY_CCD_600C.xml	1970-01-01 00:00:00.000000000 +0000
++++ kstars/kstars/data/cameradata/QHY_CCD_600C.xml	2026-12-09 08:37:29.263378274 +0000
+@@ -0,0 +1,405 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<ExposureCalculatorCameraData>
++    <CameraDataClassVersion>1</CameraDataClassVersion>
++    <CameraId>QHY CCD 600C</CameraId>
++    <SensorType>COLOR</SensorType>
++    <GainSelectionType>NORMAL</GainSelectionType>
++    <CameraGainSelections>
++        <GainSelection>0</GainSelection>
++        <GainSelection>100</GainSelection>
++    </CameraGainSelections>
++    <CameraGainReadMode>
++        <GainReadModeNumber>0</GainReadModeNumber>
++        <GainReadModeName>Photographic</GainReadModeName>
++        <CameraGainReadNoise>
++            <GainReadNoiseValue>
++                <Gain>0</Gain>
++                <ReadNoise>7.87</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>5</Gain>
++                <ReadNoise>7.7</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>10</Gain>
++                <ReadNoise>7.47</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>15</Gain>
++                <ReadNoise>7.31</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>20</Gain>
++                <ReadNoise>7.15</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>25</Gain>
++                <ReadNoise>6.97</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>26</Gain>
++                <ReadNoise>2.75</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>30</Gain>
++                <ReadNoise>2.72</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>35</Gain>
++                <ReadNoise>2.66</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>40</Gain>
++                <ReadNoise>2.6</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>45</Gain>
++                <ReadNoise>2.53</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>50</Gain>
++                <ReadNoise>2.47</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>55</Gain>
++                <ReadNoise>2.45</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>56</Gain>
++                <ReadNoise>2.41</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>60</Gain>
++                <ReadNoise>2.32</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>65</Gain>
++                <ReadNoise>1.99</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>70</Gain>
++                <ReadNoise>2</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>75</Gain>
++                <ReadNoise>2</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>80</Gain>
++                <ReadNoise>2.02</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>85</Gain>
++                <ReadNoise>2</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>90</Gain>
++                <ReadNoise>1.99</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>95</Gain>
++                <ReadNoise>1.97</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>100</Gain>
++                <ReadNoise>1.97</ReadNoise>
++            </GainReadNoiseValue>
++        </CameraGainReadNoise>
++    </CameraGainReadMode>
++    <CameraGainReadMode>
++        <GainReadModeNumber>1</GainReadModeNumber>
++        <GainReadModeName>High Gain</GainReadModeName>
++        <CameraGainReadNoise>
++            <GainReadNoiseValue>
++                <Gain>0</Gain>
++                <ReadNoise>3.68</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>5</Gain>
++                <ReadNoise>3.64</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>10</Gain>
++                <ReadNoise>3.68</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>15</Gain>
++                <ReadNoise>3.6</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>20</Gain>
++                <ReadNoise>3.58</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>25</Gain>
++                <ReadNoise>3.6</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>26</Gain>
++                <ReadNoise>3.56</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>30</Gain>
++                <ReadNoise>3.53</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>35</Gain>
++                <ReadNoise>3.56</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>40</Gain>
++                <ReadNoise>3.52</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>45</Gain>
++                <ReadNoise>3.52</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>50</Gain>
++                <ReadNoise>3.5</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>55</Gain>
++                <ReadNoise>3.33</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>56</Gain>
++                <ReadNoise>1.68</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>60</Gain>
++                <ReadNoise>1.65</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>65</Gain>
++                <ReadNoise>1.64</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>70</Gain>
++                <ReadNoise>1.62</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>75</Gain>
++                <ReadNoise>1.61</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>80</Gain>
++                <ReadNoise>1.54</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>85</Gain>
++                <ReadNoise>1.5</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>90</Gain>
++                <ReadNoise>1.47</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>95</Gain>
++                <ReadNoise>1.39</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>100</Gain>
++                <ReadNoise>1.11</ReadNoise>
++            </GainReadNoiseValue>
++        </CameraGainReadNoise>
++    </CameraGainReadMode>
++    <CameraGainReadMode>
++        <GainReadModeNumber>2</GainReadModeNumber>
++        <GainReadModeName>Extended Full Well</GainReadModeName>
++        <CameraGainReadNoise>
++            <GainReadNoiseValue>
++                <Gain>0</Gain>
++                <ReadNoise>7.9</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>5</Gain>
++                <ReadNoise>7.81</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>10</Gain>
++                <ReadNoise>7.79</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>15</Gain>
++                <ReadNoise>7.72</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>20</Gain>
++                <ReadNoise>7.73</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>25</Gain>
++                <ReadNoise>7.59</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>26</Gain>
++                <ReadNoise>7.56</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>30</Gain>
++                <ReadNoise>7.51</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>35</Gain>
++                <ReadNoise>7.41</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>40</Gain>
++                <ReadNoise>7.3</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>45</Gain>
++                <ReadNoise>7.36</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>50</Gain>
++                <ReadNoise>7.21</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>55</Gain>
++                <ReadNoise>7.14</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>56</Gain>
++                <ReadNoise>7.1</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>60</Gain>
++                <ReadNoise>7.02</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>65</Gain>
++                <ReadNoise>7.01</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>70</Gain>
++                <ReadNoise>6.97</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>75</Gain>
++                <ReadNoise>6.96</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>80</Gain>
++                <ReadNoise>6.84</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>85</Gain>
++                <ReadNoise>6.53</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>90</Gain>
++                <ReadNoise>6.43</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>95</Gain>
++                <ReadNoise>5.96</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>100</Gain>
++                <ReadNoise>5.43</ReadNoise>
++            </GainReadNoiseValue>
++        </CameraGainReadNoise>
++    </CameraGainReadMode>
++    <CameraGainReadMode>
++        <GainReadModeNumber>3</GainReadModeNumber>
++        <GainReadModeName>Extended Full Well 2CMS</GainReadModeName>
++        <CameraGainReadNoise>
++            <GainReadNoiseValue>
++                <Gain>0</Gain>
++                <ReadNoise>5.94</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>5</Gain>
++                <ReadNoise>5.88</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>10</Gain>
++                <ReadNoise>5.96</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>15</Gain>
++                <ReadNoise>5.99</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>20</Gain>
++                <ReadNoise>5.95</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>25</Gain>
++                <ReadNoise>5.88</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>26</Gain>
++                <ReadNoise>5.86</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>30</Gain>
++                <ReadNoise>5.81</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>35</Gain>
++                <ReadNoise>5.63</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>40</Gain>
++                <ReadNoise>5.48</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>45</Gain>
++                <ReadNoise>5.47</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>50</Gain>
++                <ReadNoise>5.62</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>55</Gain>
++                <ReadNoise>5.7</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>56</Gain>
++                <ReadNoise>5.62</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>60</Gain>
++                <ReadNoise>5.53</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>65</Gain>
++                <ReadNoise>5.43</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>70</Gain>
++                <ReadNoise>5.76</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>75</Gain>
++                <ReadNoise>5.4</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>80</Gain>
++                <ReadNoise>5.33</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>85</Gain>
++                <ReadNoise>5.34</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>90</Gain>
++                <ReadNoise>5.22</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>95</Gain>
++                <ReadNoise>5.14</ReadNoise>
++            </GainReadNoiseValue>
++            <GainReadNoiseValue>
++                <Gain>100</Gain>
++                <ReadNoise>4.97</ReadNoise>
++            </GainReadNoiseValue>
++        </CameraGainReadNoise>
++    </CameraGainReadMode>
++    <CameraPixelSize>3.76</CameraPixelSize>
++    <CameraQuantumEfficiency>0.9</CameraQuantumEfficiency>
++</ExposureCalculatorCameraData>
 diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/data/indidrivers.xml kstars/kstars/data/indidrivers.xml
 --- kstars_stable/kstars/data/indidrivers.xml	2026-12-01 07:12:25.000000000 +0000
-+++ kstars/kstars/data/indidrivers.xml	2026-12-01 07:43:54.341647860 +0000
++++ kstars/kstars/data/indidrivers.xml	2026-12-09 08:37:29.297380927 +0000
 @@ -9,7 +9,7 @@
      <devGroup group="Telescopes">
          <device label="Alpaca Telescope" manufacturer="Alpaca">
@@ -861,3 +1281,1054 @@ diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES
  <driversList>
      <devGroup group="Weather">
          <device label="Weather Radio" manufacturer="DIY">
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/align/paccorrectionplanner.cpp kstars/kstars/ekos/align/paccorrectionplanner.cpp
+--- kstars_stable/kstars/ekos/align/paccorrectionplanner.cpp	1970-01-01 00:00:00.000000000 +0000
++++ kstars/kstars/ekos/align/paccorrectionplanner.cpp	2026-12-09 08:37:29.457393413 +0000
+@@ -0,0 +1,184 @@
++/*
++    SPDX-FileCopyrightText: 2026 Jasem Mutlaq <mutlaqja@ikarustech.com>
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "paccorrectionplanner.h"
++
++#include <KLocalizedString>
++
++#include <cmath>
++
++namespace Ekos
++{
++
++void PACCorrectionPlanner::reset()
++{
++    *this = PACCorrectionPlanner();
++}
++
++PACCorrectionPlanner::Result PACCorrectionPlanner::next(double azError, double altError, double successThreshold,
++        bool autoChangeDirection)
++{
++    Result result;
++
++    // Total error in arcminutes.
++    const double totalErrorArcMin = std::hypot(azError, altError) * 60.0;
++
++    // Determine corrected errors. A confirmed reversal applies to every later correction of the axis, not only to
++    // the first one: the axis keeps moving the wrong way otherwise, with growing corrections.
++    double correctedAzError  = m_AzDirectionFlipped  ? -azError  : azError;
++    double correctedAltError = m_AltDirectionFlipped ? -altError : altError;
++
++    // -----------------------------------------------------------------------
++    // CONFIRMATION PATH
++    // A confirmation re-solve was triggered last iteration because an axis
++    // error increased. We now check whether the increase is real (confirmed)
++    // or was just measurement noise (not confirmed). No correction was sent
++    // during the confirmation capture, so we intentionally skip the
++    // no-improvement counter here — the mount hasn't moved.
++    // -----------------------------------------------------------------------
++    if (m_ConfirmationPending)
++    {
++        m_ConfirmationPending = false;
++
++        if (autoChangeDirection)
++        {
++            // Compare against the same m_Prev* values stored before the confirmation solve.
++            if (m_PrevAzCorrected && std::fabs(azError) > std::fabs(m_PrevAzError) && !m_AzDirectionFlipped)
++            {
++                correctedAzError     = -azError;
++                m_AzDirectionFlipped = true;
++                result.messages << i18n("PAC: Az error increase confirmed (%1' → %2') – reversing Az direction.",
++                                        QString::number(m_PrevAzError * 60.0, 'f', 1),
++                                        QString::number(azError       * 60.0, 'f', 1));
++            }
++            else
++            {
++                result.messages << i18n("PAC: Az error increase not confirmed (likely noise) – keeping original direction.");
++            }
++
++            if (m_PrevAltCorrected && std::fabs(altError) > std::fabs(m_PrevAltError) && !m_AltDirectionFlipped)
++            {
++                correctedAltError     = -altError;
++                m_AltDirectionFlipped = true;
++                result.messages << i18n("PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction.",
++                                        QString::number(m_PrevAltError * 60.0, 'f', 1),
++                                        QString::number(altError       * 60.0, 'f', 1));
++            }
++            else
++            {
++                result.messages << i18n("PAC: Alt error increase not confirmed (likely noise) – keeping original direction.");
++            }
++        }
++
++        // Update stored errors and fall through to send the (possibly flipped) correction.
++        m_PrevAzError             = azError;
++        m_PrevAltError            = altError;
++        m_HasPrevCorrectionErrors = true;
++    }
++    else
++    {
++        // -----------------------------------------------------------------------
++        // NORMAL PATH
++        // -----------------------------------------------------------------------
++
++        // No-improvement guard: counts iterations where a real correction was sent
++        // but total error still did not improve. Aborts after MAX_NO_IMPROVEMENT.
++        if (totalErrorArcMin < m_BestTotalError)
++        {
++            m_BestTotalError     = totalErrorArcMin;
++            m_NoImprovementCount = 0;
++        }
++        else
++        {
++            ++m_NoImprovementCount;
++            result.messages << i18n("PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: %3').",
++                                    m_NoImprovementCount,
++                                    QString::number(m_BestTotalError, 'f', 1),
++                                    QString::number(totalErrorArcMin, 'f', 1));
++            if (m_NoImprovementCount >= MAX_NO_IMPROVEMENT)
++            {
++                result.messages << i18n("PAC: No improvement after %1 consecutive iterations. "
++                                        "Best error reached: %2'. Stopping polar alignment.",
++                                        MAX_NO_IMPROVEMENT,
++                                        QString::number(m_BestTotalError, 'f', 1));
++                result.action = STOP_NO_IMPROVEMENT;
++                return result;
++            }
++        }
++
++        // Check whether any axis error increased compared with the previous correction.
++        // If so, request a confirmation re-solve (no correction sent) before flipping.
++        bool needConfirmation = false;
++        if (autoChangeDirection && m_HasPrevCorrectionErrors)
++        {
++            if (m_PrevAzCorrected && std::fabs(azError) > std::fabs(m_PrevAzError) && !m_AzDirectionFlipped)
++            {
++                needConfirmation = true;
++                result.messages << i18n("PAC: Az error increased (%1' → %2') – re-solving to confirm before direction change.",
++                                        QString::number(m_PrevAzError * 60.0, 'f', 1),
++                                        QString::number(azError       * 60.0, 'f', 1));
++            }
++            if (m_PrevAltCorrected && std::fabs(altError) > std::fabs(m_PrevAltError) && !m_AltDirectionFlipped)
++            {
++                needConfirmation = true;
++                result.messages << i18n("PAC: Alt error increased (%1' → %2') – re-solving to confirm before direction change.",
++                                        QString::number(m_PrevAltError * 60.0, 'f', 1),
++                                        QString::number(altError       * 60.0, 'f', 1));
++            }
++        }
++
++        if (needConfirmation)
++        {
++            // Trigger a confirmation re-solve without sending any correction.
++            // m_PrevAzError / m_PrevAltError are intentionally NOT updated here so
++            // the same baseline is used for comparison in the confirmation call.
++            m_ConfirmationPending = true;
++            result.action = CONFIRM;
++            return result;
++        }
++
++        // No confirmation needed: update stored errors and send correction.
++        m_PrevAzError             = azError;
++        m_PrevAltError            = altError;
++        m_HasPrevCorrectionErrors = true;
++    }
++
++    // Leave out an axis whose error is negligible compared to the success threshold.
++    const double deadbandArcMin = successThreshold * AXIS_DEADBAND_FRACTION;
++    const bool correctAz  = std::fabs(correctedAzError)  * 60.0 >= deadbandArcMin;
++    const bool correctAlt = std::fabs(correctedAltError) * 60.0 >= deadbandArcMin;
++    m_PrevAzCorrected  = correctAz;
++    m_PrevAltCorrected = correctAlt;
++
++    if (!correctAz)
++    {
++        result.messages << i18n("PAC: Az error %1' is below %2', not correcting azimuth.",
++                                QString::number(correctedAzError * 60.0, 'f', 2),
++                                QString::number(deadbandArcMin, 'f', 2));
++        correctedAzError = 0;
++    }
++    if (!correctAlt)
++    {
++        result.messages << i18n("PAC: Alt error %1' is below %2', not correcting altitude.",
++                                QString::number(correctedAltError * 60.0, 'f', 2),
++                                QString::number(deadbandArcMin, 'f', 2));
++        correctedAltError = 0;
++    }
++
++    // Both axes inside the deadband cannot exceed the success threshold, but guard anyway.
++    if (!correctAz && !correctAlt)
++    {
++        result.action = NOTHING_TO_CORRECT;
++        return result;
++    }
++
++    result.action   = SEND_CORRECTION;
++    result.azError  = correctedAzError;
++    result.altError = correctedAltError;
++    return result;
++}
++
++}
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/align/paccorrectionplanner.h kstars/kstars/ekos/align/paccorrectionplanner.h
+--- kstars_stable/kstars/ekos/align/paccorrectionplanner.h	1970-01-01 00:00:00.000000000 +0000
++++ kstars/kstars/ekos/align/paccorrectionplanner.h	2026-12-09 08:37:29.457393413 +0000
+@@ -0,0 +1,94 @@
++/*
++    SPDX-FileCopyrightText: 2026 Jasem Mutlaq <mutlaqja@ikarustech.com>
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#pragma once
++
++#include <QStringList>
++
++#include <limits>
++
++namespace Ekos
++{
++
++/**
++ * @brief The PACCorrectionPlanner class decides what the Polar Alignment Assistant does with each refresh solve
++ * while a Polar Alignment Corrector (PAC) applies the corrections: send a correction, solve again first to confirm
++ * that an axis error increased, or stop because the error no longer improves. With Auto Change Direction it reverses
++ * an axis whose corrections are confirmed to move it the wrong way. An axis whose error is negligible compared to the
++ * success threshold is left out.
++ *
++ * It holds no devices or widgets, so it can be tested on its own. The caller checks the success threshold and the
++ * correction timeout before it calls next().
++ */
++class PACCorrectionPlanner
++{
++    public:
++        enum Action
++        {
++            /** Send azError and altError of the result to the PAC. */
++            SEND_CORRECTION,
++            /** An axis error increased: capture and solve again, without a correction, to confirm it. */
++            CONFIRM,
++            /** Both axes are inside the deadband: capture and solve again without a correction. */
++            NOTHING_TO_CORRECT,
++            /** The total error did not improve for MAX_NO_IMPROVEMENT iterations: stop polar alignment. */
++            STOP_NO_IMPROVEMENT
++        };
++
++        struct Result
++        {
++            Action action { NOTHING_TO_CORRECT };
++            /** Errors to correct in degrees, with the direction applied; 0 for an axis that is left out. */
++            double azError { 0 };
++            double altError { 0 };
++            /** Messages for the user, in the order they occurred. */
++            QStringList messages;
++        };
++
++        /** @brief Forget all earlier corrections, for a new refresh session. */
++        void reset();
++
++        /**
++         * @brief next Decide what to do with a new measurement of the polar alignment error.
++         * @param azError Azimuth error in degrees.
++         * @param altError Altitude error in degrees.
++         * @param successThreshold Total error in arcminutes at which polar alignment succeeds. The deadband of each
++         * axis is AXIS_DEADBAND_FRACTION of it.
++         * @param autoChangeDirection True to reverse an axis whose error is confirmed to increase after a correction.
++         */
++        Result next(double azError, double altError, double successThreshold, bool autoChangeDirection);
++
++        // Stop after this many consecutive iterations without an improvement of the total error.
++        static constexpr int MAX_NO_IMPROVEMENT { 3 };
++        // An axis whose error is below this fraction of the success threshold is not corrected.
++        // Correcting the other axis alone can still reach the threshold, and a tiny move would
++        // otherwise cost a full backlash cycle on correctors that compensate backlash.
++        static constexpr double AXIS_DEADBAND_FRACTION { 0.1 };
++
++    private:
++        // Stored errors from the previous correction iteration, used by Auto Change Direction logic.
++        // m_HasPrevCorrectionErrors becomes true after the first correction is sent.
++        bool m_HasPrevCorrectionErrors { false };
++        double m_PrevAzError  { 0.0 };
++        double m_PrevAltError { 0.0 };
++        // Whether each axis was actually sent in the previous correction. An axis inside the
++        // deadband was not moved, so a change in its error is noise and must not flip its direction.
++        bool m_PrevAzCorrected  { false };
++        bool m_PrevAltCorrected { false };
++        // Direction-reversal may only be applied once per axis per session to prevent oscillation.
++        // Once an axis is reversed, all its later corrections are reversed.
++        bool m_AzDirectionFlipped  { false };
++        bool m_AltDirectionFlipped { false };
++        // Set to true when an error increase is detected and we are waiting for a confirmation
++        // re-solve (no correction sent) before committing to a direction flip.
++        bool m_ConfirmationPending { false };
++        // No-improvement tracking: if total error fails to beat m_BestTotalError for this
++        // many consecutive iterations, the process is aborted.
++        double m_BestTotalError     { std::numeric_limits<double>::max() };
++        int    m_NoImprovementCount { 0 };
++};
++
++}
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/align/polaralignmentassistant.cpp kstars/kstars/ekos/align/polaralignmentassistant.cpp
+--- kstars_stable/kstars/ekos/align/polaralignmentassistant.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/ekos/align/polaralignmentassistant.cpp	2026-12-09 08:37:29.458393491 +0000
+@@ -1102,16 +1102,7 @@
+     m_CorrectionTimerStarted  = false;
+     m_PACMotionMs             = 0;
+     m_AutoCorrectionActive    = false;
+-    m_HasPrevCorrectionErrors = false;
+-    m_PrevAzError             = 0.0;
+-    m_PrevAltError            = 0.0;
+-    m_PrevAzCorrected         = false;
+-    m_PrevAltCorrected        = false;
+-    m_AzDirectionFlipped      = false;
+-    m_AltDirectionFlipped     = false;
+-    m_ConfirmationPending     = false;
+-    m_BestTotalError          = std::numeric_limits<double>::max();
+-    m_NoImprovementCount      = 0;
++    m_PACPlanner.reset();
+ 
+     setPAHStage(PAH_REFRESH);
+     polarAlignWidget->updatePAHStage(m_PAHStage);
+@@ -1443,162 +1434,35 @@
+         return;
+     }
+ 
+-    // Determine corrected errors (direction may be flipped).
+-    double correctedAzError  = azError;
+-    double correctedAltError = altError;
+-
+-    // -----------------------------------------------------------------------
+-    // CONFIRMATION PATH
+-    // A confirmation re-solve was triggered last iteration because an axis
+-    // error increased. We now check whether the increase is real (confirmed)
+-    // or was just measurement noise (not confirmed). No correction was sent
+-    // during the confirmation capture, so we intentionally skip the
+-    // no-improvement counter here — the mount hasn't moved.
+-    // -----------------------------------------------------------------------
+-    if (m_ConfirmationPending)
+-    {
+-        m_ConfirmationPending = false;
+-
+-        if (Options::pAHAutoChangeDirection())
+-        {
+-            // Compare against the same m_Prev* values stored before the confirmation solve.
+-            if (m_PrevAzCorrected && std::fabs(azError) > std::fabs(m_PrevAzError) && !m_AzDirectionFlipped)
+-            {
+-                correctedAzError     = -azError;
+-                m_AzDirectionFlipped = true;
+-                Q_EMIT newLog(i18n("PAC: Az error increase confirmed (%1' → %2') – reversing Az direction.",
+-                                   QString::number(m_PrevAzError * 60.0, 'f', 1),
+-                                   QString::number(azError       * 60.0, 'f', 1)));
+-            }
+-            else
+-            {
+-                Q_EMIT newLog(i18n("PAC: Az error increase not confirmed (likely noise) – keeping original direction."));
+-            }
+-
+-            if (m_PrevAltCorrected && std::fabs(altError) > std::fabs(m_PrevAltError) && !m_AltDirectionFlipped)
+-            {
+-                correctedAltError     = -altError;
+-                m_AltDirectionFlipped = true;
+-                Q_EMIT newLog(i18n("PAC: Alt error increase confirmed (%1' → %2') – reversing Alt direction.",
+-                                   QString::number(m_PrevAltError * 60.0, 'f', 1),
+-                                   QString::number(altError       * 60.0, 'f', 1)));
+-            }
+-            else
+-            {
+-                Q_EMIT newLog(i18n("PAC: Alt error increase not confirmed (likely noise) – keeping original direction."));
+-            }
+-        }
++    // Decide between a correction, a confirmation solve and a stop.
++    const auto plan = m_PACPlanner.next(azError, altError, Options::pAHSuccessThreshold(),
++                                        Options::pAHAutoChangeDirection());
++    for (const auto &message : plan.messages)
++        Q_EMIT newLog(message);
+ 
+-        // Update stored errors and fall through to send the (possibly flipped) correction.
+-        m_PrevAzError             = azError;
+-        m_PrevAltError            = altError;
+-        m_HasPrevCorrectionErrors = true;
+-    }
+-    else
++    switch (plan.action)
+     {
+-        // -----------------------------------------------------------------------
+-        // NORMAL PATH
+-        // -----------------------------------------------------------------------
+-
+-        // No-improvement guard: counts iterations where a real correction was sent
+-        // but total error still did not improve. Aborts after PAH_MAX_NO_IMPROVEMENT.
+-        if (totalErrorArcMin < m_BestTotalError)
+-        {
+-            m_BestTotalError     = totalErrorArcMin;
+-            m_NoImprovementCount = 0;
+-        }
+-        else
+-        {
+-            ++m_NoImprovementCount;
+-            Q_EMIT newLog(i18n("PAC: No improvement for %1 consecutive iteration(s) (best: %2', current: %3').",
+-                               m_NoImprovementCount,
+-                               QString::number(m_BestTotalError, 'f', 1),
+-                               QString::number(totalErrorArcMin, 'f', 1)));
+-            if (m_NoImprovementCount >= PAH_MAX_NO_IMPROVEMENT)
+-            {
+-                Q_EMIT newLog(i18n("PAC: No improvement after %1 consecutive iterations. "
+-                                   "Best error reached: %2'. Stopping polar alignment.",
+-                                   PAH_MAX_NO_IMPROVEMENT,
+-                                   QString::number(m_BestTotalError, 'f', 1)));
+-                stopPAHProcess();
+-                return;
+-            }
+-        }
+-
+-        // Check whether any axis error increased compared with the previous correction.
+-        // If so, request a confirmation re-solve (no correction sent) before flipping.
+-        bool needConfirmation = false;
+-        if (Options::pAHAutoChangeDirection() && m_HasPrevCorrectionErrors)
+-        {
+-            if (m_PrevAzCorrected && std::fabs(azError) > std::fabs(m_PrevAzError) && !m_AzDirectionFlipped)
+-            {
+-                needConfirmation = true;
+-                Q_EMIT newLog(i18n("PAC: Az error increased (%1' → %2') – re-solving to confirm before direction change.",
+-                                   QString::number(m_PrevAzError * 60.0, 'f', 1),
+-                                   QString::number(azError       * 60.0, 'f', 1)));
+-            }
+-            if (m_PrevAltCorrected && std::fabs(altError) > std::fabs(m_PrevAltError) && !m_AltDirectionFlipped)
+-            {
+-                needConfirmation = true;
+-                Q_EMIT newLog(i18n("PAC: Alt error increased (%1' → %2') – re-solving to confirm before direction change.",
+-                                   QString::number(m_PrevAltError * 60.0, 'f', 1),
+-                                   QString::number(altError       * 60.0, 'f', 1)));
+-            }
+-        }
++        case PACCorrectionPlanner::STOP_NO_IMPROVEMENT:
++            stopPAHProcess();
++            return;
+ 
+-        if (needConfirmation)
+-        {
+-            // Trigger a confirmation re-solve without sending any correction.
+-            // m_PrevAzError / m_PrevAltError are intentionally NOT updated here so
+-            // the same baseline is used for comparison in the confirmation call.
+-            m_ConfirmationPending = true;
++        case PACCorrectionPlanner::CONFIRM:
++        case PACCorrectionPlanner::NOTHING_TO_CORRECT:
+             Q_EMIT captureAndSolve();
+             return;
+-        }
+-
+-        // No confirmation needed: update stored errors and send correction.
+-        m_PrevAzError             = azError;
+-        m_PrevAltError            = altError;
+-        m_HasPrevCorrectionErrors = true;
+-    }
+-
+-    // Leave out an axis whose error is negligible compared to the success threshold.
+-    const double deadbandArcMin = Options::pAHSuccessThreshold() * PAH_AXIS_DEADBAND_FRACTION;
+-    const bool correctAz  = std::fabs(correctedAzError)  * 60.0 >= deadbandArcMin;
+-    const bool correctAlt = std::fabs(correctedAltError) * 60.0 >= deadbandArcMin;
+-    m_PrevAzCorrected  = correctAz;
+-    m_PrevAltCorrected = correctAlt;
+-
+-    if (!correctAz)
+-    {
+-        Q_EMIT newLog(i18n("PAC: Az error %1' is below %2', not correcting azimuth.",
+-                           QString::number(correctedAzError * 60.0, 'f', 2),
+-                           QString::number(deadbandArcMin, 'f', 2)));
+-        correctedAzError = 0;
+-    }
+-    if (!correctAlt)
+-    {
+-        Q_EMIT newLog(i18n("PAC: Alt error %1' is below %2', not correcting altitude.",
+-                           QString::number(correctedAltError * 60.0, 'f', 2),
+-                           QString::number(deadbandArcMin, 'f', 2)));
+-        correctedAltError = 0;
+-    }
+ 
+-    // Both axes inside the deadband cannot exceed the success threshold, but guard anyway.
+-    if (!correctAz && !correctAlt)
+-    {
+-        Q_EMIT captureAndSolve();
+-        return;
++        case PACCorrectionPlanner::SEND_CORRECTION:
++            break;
+     }
+ 
+     // Command the PAC to apply the correction.
+     m_AutoCorrectionActive = true;
+     Q_EMIT newLog(i18n("PAC: Commanding corrector – Az: %1'  Alt: %2'  Total: %3'",
+-                       QString::number(correctedAzError  * 60.0, 'f', 1),
+-                       QString::number(correctedAltError * 60.0, 'f', 1),
++                       QString::number(plan.azError  * 60.0, 'f', 1),
++                       QString::number(plan.altError * 60.0, 'f', 1),
+                        QString::number(totalErrorArcMin,  'f', 1)));
+     m_PACMotionTimer.start();
+-    m_PAC->startCorrection(correctedAzError, correctedAltError);
++    m_PAC->startCorrection(plan.azError, plan.altError);
+     // The next captureAndSolve() will be emitted by onPACStatusChanged() when PAC_CORRECTED fires.
+ }
+ 
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/align/polaralignmentassistant.h kstars/kstars/ekos/align/polaralignmentassistant.h
+--- kstars_stable/kstars/ekos/align/polaralignmentassistant.h	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/ekos/align/polaralignmentassistant.h	2026-12-09 08:37:29.458393491 +0000
+@@ -14,6 +14,7 @@
+ #include "align.h"
+ #include "indi/indimount.h"
+ #include "indi/indipac.h"
++#include "paccorrectionplanner.h"
+ 
+ #include <QElapsedTimer>
+ #include <limits>
+@@ -318,29 +319,7 @@
+         // Slow correctors (e.g. with backlash compensation) can take minutes for one correction.
+         QElapsedTimer m_PACMotionTimer;
+         qint64 m_PACMotionMs { 0 };
+-        // Stored errors from the previous correction iteration, used by Auto Change Direction logic.
+-        // m_HasPrevCorrectionErrors becomes true after the first correction is sent.
+-        bool m_HasPrevCorrectionErrors { false };
+-        double m_PrevAzError  { 0.0 };
+-        double m_PrevAltError { 0.0 };
+-        // Whether each axis was actually sent in the previous correction. An axis inside the
+-        // deadband was not moved, so a change in its error is noise and must not flip its direction.
+-        bool m_PrevAzCorrected  { false };
+-        bool m_PrevAltCorrected { false };
+-        // Direction-reversal may only be applied once per axis per session to prevent oscillation.
+-        bool m_AzDirectionFlipped  { false };
+-        bool m_AltDirectionFlipped { false };
+-        // Set to true when an error increase is detected and we are waiting for a confirmation
+-        // re-solve (no correction sent) before committing to a direction flip.
+-        bool m_ConfirmationPending { false };
+-        // No-improvement tracking: if total error fails to beat m_BestTotalError for this
+-        // many consecutive iterations, the process is aborted.
+-        double m_BestTotalError     { std::numeric_limits<double>::max() };
+-        int    m_NoImprovementCount { 0 };
+-        static constexpr int PAH_MAX_NO_IMPROVEMENT { 3 };
+-        // An axis whose error is below this fraction of the success threshold is not corrected.
+-        // Correcting the other axis alone can still reach the threshold, and a tiny move would
+-        // otherwise cost a full backlash cycle on correctors that compensate backlash.
+-        static constexpr double PAH_AXIS_DEADBAND_FRACTION { 0.1 };
++        // Decides each correction: confirmation solves, Auto Change Direction, no-improvement guard and deadband.
++        PACCorrectionPlanner m_PACPlanner;
+ };
+ }
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/auxiliary/opticaltrainmanager.cpp kstars/kstars/ekos/auxiliary/opticaltrainmanager.cpp
+--- kstars_stable/kstars/ekos/auxiliary/opticaltrainmanager.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/ekos/auxiliary/opticaltrainmanager.cpp	2026-12-09 08:37:29.466394115 +0000
+@@ -7,6 +7,7 @@
+ #include "opticaltrainmanager.h"
+ #include "opticaltraindbusinterface.h"
+ #include <kstars_debug.h>
++#include "ekos_debug.h"
+ 
+ #include "ksnotification.h"
+ #include "kstarsdata.h"
+@@ -559,6 +560,13 @@
+ ////////////////////////////////////////////////////////////////////////////
+ void OpticalTrainManager::addOpticalTrain(const QJsonObject &value)
+ {
++    // EkosLive can send this as soon as Ekos started, before setProfile() is called once all devices are ready.
++    if (!m_Profile)
++    {
++        qCWarning(KSTARS_EKOS) << "Cannot add optical train" << value["name"].toString() << "before the profile is loaded.";
++        return;
++    }
++
+     auto newTrain = value.toVariantMap();
+     newTrain["profile"] = m_Profile->id;
+     KStarsData::Instance()->userdb()->AddOpticalTrain(newTrain);
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/guide/guide.cpp kstars/kstars/ekos/guide/guide.cpp
+--- kstars_stable/kstars/ekos/guide/guide.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/ekos/guide/guide.cpp	2026-12-09 08:37:29.500396769 +0000
+@@ -3633,8 +3633,12 @@
+ 
+ void Guide::handleManualDither()
+ {
+-    ISD::CameraChip *targetChip = m_Camera->getChip(useGuideHead ? ISD::CameraChip::GUIDE_CCD : ISD::CameraChip::PRIMARY_CCD);
+-    if (targetChip == nullptr)
++    // External guiders (PHD2, LinGuider) can guide without a camera in the guide train. They dither
++    // by a magnitude only, so the frame limits of the camera are needed by the internal guider alone.
++    ISD::CameraChip *targetChip = nullptr;
++    if (m_Camera)
++        targetChip = m_Camera->getChip(useGuideHead ? ISD::CameraChip::GUIDE_CCD : ISD::CameraChip::PRIMARY_CCD);
++    if (targetChip == nullptr && guiderType == GUIDE_INTERNAL)
+         return;
+ 
+     Ui::ManualDither ditherDialog;
+@@ -3648,13 +3652,16 @@
+         ditherDialog.y->setEnabled(false);
+     }
+ 
+-    int minX, maxX, minY, maxY, minW, maxW, minH, maxH;
+-    targetChip->getFrameMinMax(&minX, &maxX, &minY, &maxY, &minW, &maxW, &minH, &maxH);
++    if (targetChip)
++    {
++        int minX, maxX, minY, maxY, minW, maxW, minH, maxH;
++        targetChip->getFrameMinMax(&minX, &maxX, &minY, &maxY, &minW, &maxW, &minH, &maxH);
+ 
+-    ditherDialog.x->setMinimum(minX);
+-    ditherDialog.x->setMaximum(maxX);
+-    ditherDialog.y->setMinimum(minY);
+-    ditherDialog.y->setMaximum(maxY);
++        ditherDialog.x->setMinimum(minX);
++        ditherDialog.x->setMaximum(maxX);
++        ditherDialog.y->setMinimum(minY);
++        ditherDialog.y->setMaximum(maxY);
++    }
+ 
+     ditherDialog.x->setValue(starCenter.x());
+     ditherDialog.y->setValue(starCenter.y());
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/ekos/manager.cpp kstars/kstars/ekos/manager.cpp
+--- kstars_stable/kstars/ekos/manager.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/ekos/manager.cpp	2026-12-09 08:37:29.531399188 +0000
+@@ -4151,7 +4151,9 @@
+         {
+             if (oneDevice->getDeviceName() == deviceName)
+             {
+-                DriverManager::Instance()->restartDriver(oneDevice->getDriverInfo());
++                // Hold the driver here: restarting removes this device, and getDriverInfo() is a reference into it.
++                const auto driver = oneDevice->getDriverInfo();
++                DriverManager::Instance()->restartDriver(driver);
+                 break;
+             }
+         }
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/fitsviewer/fitsdata.cpp kstars/kstars/fitsviewer/fitsdata.cpp
+--- kstars_stable/kstars/fitsviewer/fitsdata.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/fitsviewer/fitsdata.cpp	2026-12-09 08:37:29.554400983 +0000
+@@ -6640,8 +6640,9 @@
+ 
+     auto updateMinMax = [&](int x, int y)
+     {
+-        int stat[2];
+-        double imgcrd[2], phi, pixcrd[2], theta, world[2];
++        // One coordinate per WCS axis: a color image has a third axis
++        int stat[NWCSFIX];
++        double imgcrd[NWCSFIX], phi, pixcrd[NWCSFIX] = {0}, theta, world[NWCSFIX];
+ 
+         pixcrd[0] = x;
+         pixcrd[1] = y;
+@@ -6771,8 +6772,9 @@
+         }
+     }
+ 
+-    double world[2], phi, theta, imgcrd[2], pixcrd[2];
+-    int stat[2];
++    // wcslib reads and writes one coordinate per WCS axis, and a color image has a third axis.
++    double world[NWCSFIX] = {0}, phi, theta, imgcrd[NWCSFIX], pixcrd[NWCSFIX];
++    int stat[NWCSFIX];
+     for (auto &object : list)
+     {
+         world[0] = object->ra0().Degrees();
+@@ -6801,7 +6803,7 @@
+                     const double halfMajorDeg = dso->a() / 2.0 / 60.0;
+                     const double halfMinorDeg = (dso->b() > 0 ? dso->b() : dso->a()) / 2.0 / 60.0;
+ 
+-                    double majorWorld[2], minorWorld[2], majorPix[2], minorPix[2];
++                    double majorWorld[NWCSFIX] = {0}, minorWorld[NWCSFIX] = {0}, majorPix[NWCSFIX], minorPix[NWCSFIX];
+                     majorWorld[0] = world[0] + halfMajorDeg * std::sin(paRad) / cosDec;
+                     majorWorld[1] = world[1] + halfMajorDeg * std::cos(paRad);
+                     minorWorld[0] = world[0] + halfMinorDeg * std::sin(paRad + M_PI_2) / cosDec;
+@@ -7190,8 +7192,9 @@
+     catObject.highlight = false;
+     catObject.show = getCatObjectFilter(type);
+ 
+-    double world[2], phi, theta, imgcrd[2], pixcrd[2];
+-    int stat[2];
++    // One coordinate per WCS axis: a color image has a third axis
++    double world[NWCSFIX] = {0}, phi, theta, imgcrd[NWCSFIX], pixcrd[NWCSFIX];
++    int stat[NWCSFIX];
+ 
+     world[0] = r.Degrees();
+     world[1] = d.Degrees();
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/fitsviewer/fitsstack.cpp kstars/kstars/fitsviewer/fitsstack.cpp
+--- kstars_stable/kstars/fitsviewer/fitsstack.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/fitsviewer/fitsstack.cpp	2026-12-09 08:37:29.558401295 +0000
+@@ -18,6 +18,7 @@
+ #include "pipeline/stackmemoryestimator.h"
+ 
+ #include <wcshdr.h>
++#include <wcsfix.h>
+ #include <fitsio.h>
+ 
+ /**
+@@ -778,11 +779,12 @@
+                 double px = (double)i * (width - 1.0) / (gridSize - 1);
+                 double py = (double)j * (height - 1.0) / (gridSize - 1);
+ 
+-                double imgcrd[2], phi, theta, world[2], pixcrd[2];
+-                int status, stat[2];
++                // One coordinate per WCS axis: a color sub has a third axis
++                double imgcrd[NWCSFIX], phi, theta, world[NWCSFIX] = {0}, pixcrd[NWCSFIX];
++                int status, stat[NWCSFIX];
+ 
+                 // Pixel (Ref) -> World
+-                double pix1_fits[2] = { px + 1.0, py + 1.0 };
++                double pix1_fits[NWCSFIX] = { px + 1.0, py + 1.0 };
+                 status = wcsp2s(wcs1, 1, 2, pix1_fits, imgcrd, &phi, &theta, world, stat);
+                 if (status != 0)
+                 {
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/fitsviewer/pipeline/channelblendoperation.cpp kstars/kstars/fitsviewer/pipeline/channelblendoperation.cpp
+--- kstars_stable/kstars/fitsviewer/pipeline/channelblendoperation.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/fitsviewer/pipeline/channelblendoperation.cpp	2026-12-09 08:37:29.565401841 +0000
+@@ -40,7 +40,10 @@
+     const int rowsPerChunk = std::max(1, std::min(height, targetChunkPoints / std::max(1, width)));
+     const size_t maxPoints = static_cast<size_t>(rowsPerChunk) * width;
+ 
+-    std::vector<double> pixcrd(2 * maxPoints), imgcrd(2 * maxPoints), world(2 * maxPoints);
++    // wcslib reads and writes one coordinate per WCS axis, and a color image has a third
++    // axis, so each point takes as many elements as the larger of the two WCS has axes.
++    const int nelem = std::max({2, refWcs->naxis, imageWcs->naxis});
++    std::vector<double> pixcrd(nelem * maxPoints), imgcrd(nelem * maxPoints), world(nelem * maxPoints);
+     std::vector<double> phi(maxPoints), theta(maxPoints);
+     std::vector<int> stat(maxPoints);
+ 
+@@ -55,15 +58,15 @@
+             for (int x = 0; x < width; x++)
+             {
+                 const size_t i = static_cast<size_t>(r) * width + x;
+-                pixcrd[2 * i]     = x + 1.0;      // wcslib is 1-based
+-                pixcrd[2 * i + 1] = y0 + r + 1.0;
++                pixcrd[nelem * i]     = x + 1.0;      // wcslib is 1-based
++                pixcrd[nelem * i + 1] = y0 + r + 1.0;
+             }
+         }
+ 
+         // WCSERR_BAD_PIX / WCSERR_BAD_WORLD are per-point and reported via stat[] — a
+         // frame corner that projects off the sphere is normal and just leaves that
+         // pixel unmapped. Any other status is a broken wcsprm, which is fatal.
+-        int status = wcsp2s(const_cast<struct wcsprm *>(refWcs), nPoints, 2, pixcrd.data(), imgcrd.data(),
++        int status = wcsp2s(const_cast<struct wcsprm *>(refWcs), nPoints, nelem, pixcrd.data(), imgcrd.data(),
+                             phi.data(), theta.data(), world.data(), stat.data());
+         if (status != WCSERR_SUCCESS && status != WCSERR_BAD_PIX)
+         {
+@@ -76,7 +79,7 @@
+         if (refHadBadPoints)
+             refStat.assign(stat.begin(), stat.begin() + nPoints);
+ 
+-        status = wcss2p(const_cast<struct wcsprm *>(imageWcs), nPoints, 2, world.data(), phi.data(), theta.data(),
++        status = wcss2p(const_cast<struct wcsprm *>(imageWcs), nPoints, nelem, world.data(), phi.data(), theta.data(),
+                         imgcrd.data(), pixcrd.data(), stat.data());
+         if (status != WCSERR_SUCCESS && status != WCSERR_BAD_WORLD)
+         {
+@@ -98,8 +101,8 @@
+                     row[x] = cv::Vec2f(-1.0f, -1.0f);
+                     continue;
+                 }
+-                const float sx = static_cast<float>(pixcrd[2 * i] - 1.0);
+-                const float sy = static_cast<float>(pixcrd[2 * i + 1] - 1.0);
++                const float sx = static_cast<float>(pixcrd[nelem * i] - 1.0);
++                const float sy = static_cast<float>(pixcrd[nelem * i + 1] - 1.0);
+                 row[x] = cv::Vec2f(sx, sy);
+                 if (sx >= 0.0f && sy >= 0.0f && sx <= width - 1.0f && sy <= height - 1.0f)
+                     insideCount++;
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/kstars.cpp kstars/kstars/kstars.cpp
+--- kstars_stable/kstars/kstars.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/kstars.cpp	2026-12-09 08:37:29.588403636 +0000
+@@ -46,6 +46,8 @@
+ #include <QStatusBar>
+ #include <QMenu>
+ #include <QThread>
++#include <QTimer>
++#include <QCloseEvent>
+ 
+ #include <kstars_debug.h>
+ 
+@@ -123,8 +125,10 @@
+     m_GenericFITSViewer.clear();
+ #endif
+ 
+-    // Set pinstance to yourself
++    // Set pinstance to yourself. KStars::Instance() is reachable from now on, but KStars is loading
++    // until the end of this constructor.
+     pinstance = this;
++    m_Loading = true;
+ 
+     connect(qApp, SIGNAL(aboutToQuit()), this, SLOT(slotAboutToQuit()));
+ 
+@@ -203,12 +207,48 @@
+     OriginalPalette = QApplication::palette();
+     */
+ 
+-    //Initialize data.  When initialization is complete, it will run dataInitFinished()
+-    if (!m_KStarsData->initialize())
++    // Initialize data, then build the main window in datainitFinished(). Both process events (progress
++    // messages, startup wizard), so the window can be closed meanwhile: closeEvent() defers that until here.
++    const bool initialized = m_KStarsData->initialize();
++    if (initialized)
++    {
++        delete splash;
++        if (!liveStacker)
++            datainitFinished();
++    }
++    m_Loading = false;
++
++    if (m_CloseRequestedWhileLoading)
++    {
++        qCInfo(KSTARS) << "Closing KStars, as requested while it was loading.";
++        QTimer::singleShot(0, this, &KStars::close);
+         return;
+-    delete splash;
+-    if (!liveStacker)
+-        datainitFinished();
++    }
++
++    if (initialized && m_OpenRequestedWhileLoading)
++    {
++        m_OpenRequestedWhileLoading = false;
++        const QList<QUrl> urls = m_PendingOpenRequests;
++        m_PendingOpenRequests.clear();
++        openRequestedFiles(urls);
++    }
++}
++
++void KStars::openRequestedFiles(const QList<QUrl> &urls)
++{
++    if (m_Loading)
++    {
++        m_OpenRequestedWhileLoading = true;
++        m_PendingOpenRequests.append(urls);
++        return;
++    }
++
++    for (const QUrl &url : urls)
++        openFITS(url);
++
++    show();
++    raise();
++    activateWindow();
+ }
+ 
+ KStars *KStars::createInstance(bool doSplash, bool clockrun, const QString &startdate, const bool liveStacker)
+@@ -721,6 +761,16 @@
+ 
+ void KStars::closeEvent(QCloseEvent *event)
+ {
++    // Closing deletes the window. While the constructor is still loading, that would delete KStars and
++    // its data under the running constructor, so the close waits until loading has finished.
++    if (m_Loading)
++    {
++        qCInfo(KSTARS) << "KStars is still loading, it will close when loading has finished.";
++        m_CloseRequestedWhileLoading = true;
++        event->ignore();
++        return;
++    }
++
+     KStars::Closing = true;
+     QWidget::closeEvent(event);
+     slotAboutToQuit();
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/kstars.h kstars/kstars/kstars.h
+--- kstars_stable/kstars/kstars.h	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/kstars.h	2026-12-09 08:37:29.588403636 +0000
+@@ -985,6 +985,22 @@
+             return m_SkyMap != nullptr;
+         }
+ 
++        /**
++         * @return true while the constructor loads the data and builds the main window.
++         * Loading processes events to show its progress, so other code can run in the meantime.
++         */
++        bool isLoading() const
++        {
++            return m_Loading;
++        }
++
++        /**
++         * @brief Open the files a second launch of KStars hands over, and raise the main window.
++         * @param urls files to open in the FITS viewer, may be empty.
++         * @note While KStars is loading, the request waits until loading has finished.
++         */
++        void openRequestedFiles(const QList<QUrl> &urls);
++
+         /** Was KStars started with the clock running, or paused? */
+         bool isStartedWithClockRunning()
+         {
+@@ -1016,6 +1032,12 @@
+         KStarsData *m_KStarsData { nullptr };
+         SkyMap *m_SkyMap { nullptr };
+ 
++        // Loading state, see isLoading(). Requests to close or to open files while loading wait until it ends.
++        bool m_Loading { false };
++        bool m_CloseRequestedWhileLoading { false };
++        bool m_OpenRequestedWhileLoading { false };
++        QList<QUrl> m_PendingOpenRequests;
++
+         // Widgets
+         TimeStepBox *m_TimeStepBox { nullptr };
+ 
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/main.cpp kstars/kstars/main.cpp
+--- kstars_stable/kstars/main.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/main.cpp	2026-12-09 08:37:29.706412844 +0000
+@@ -444,19 +444,15 @@
+     if (!dbusService.isRegistered())
+         return 0;
+ 
+-    // Opens the given FITS/image files and raises the main window.
++    // Opens the given FITS/image files and raises the main window. A launch while KStars is still
++    // loading must not show the unfinished window: KStars keeps the request until loading has finished.
+     const auto openRequestedFiles = [](const QList<QUrl> &fileUrls)
+     {
+         KStars *ks = KStars::Instance();
+         if (ks == nullptr)
+             return;
+ 
+-        for (const QUrl &url : fileUrls)
+-            ks->openFITS(url);
+-
+-        ks->show();
+-        ks->raise();
+-        ks->activateWindow();
++        ks->openRequestedFiles(fileUrls);
+     };
+ 
+     QObject::connect(&dbusService, &KDBusService::activateRequested, &app,
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/skyobjects/catalogobject.cpp kstars/kstars/skyobjects/catalogobject.cpp
+--- kstars_stable/kstars/skyobjects/catalogobject.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/skyobjects/catalogobject.cpp	2026-12-09 08:37:29.729414639 +0000
+@@ -103,7 +103,7 @@
+ 
+ const CatalogsDB::Catalog CatalogObject::getCatalog() const
+ {
+-    if (m_database_path.get().length() == 0)
++    if (m_database_path.isEmpty())
+         return {};
+ 
+     CatalogsDB::DBManager db{ m_database_path };
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/skyobjects/catalogobject.h kstars/kstars/skyobjects/catalogobject.h
+--- kstars_stable/kstars/skyobjects/catalogobject.h	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/skyobjects/catalogobject.h	2026-12-09 08:37:29.730452847 +0000
+@@ -293,8 +293,11 @@
+ 
+         /**
+          * The database path which this object was loaded from.
++         *
++         * Held by value: objects often outlive the DBManager that loaded
++         * them, so a reference to its file name would dangle.
+          */
+-        std::reference_wrapper<const QString> m_database_path;
++        QString m_database_path;
+ 
+         /**
+          * Whether the image for this catalog object has been loaded.
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/tools/imagingplanner.cpp kstars/kstars/tools/imagingplanner.cpp
+--- kstars_stable/kstars/tools/imagingplanner.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/tools/imagingplanner.cpp	2026-12-09 08:37:29.740415498 +0000
+@@ -3709,7 +3709,11 @@
+     setFixedSize(this->width(), this->height());
+ 
+     m_loadingCatalog = true;
++    QPointer<ImagingPlanner> self(this);
+     loadCatalogFromFile(path);
++    // Closing KStars while the catalog loads deletes the planner
++    if (self.isNull())
++        return;
+     catalogLoaded();
+ 
+     // Re-enable UI
+@@ -3771,6 +3775,8 @@
+ // - Can request removing a KStars DSO catalog given its ID (presumably an old version).
+ void ImagingPlanner::loadCatalogFromFile(QString path, bool reset)
+ {
++    // Loading processes events, and closing KStars meanwhile deletes the planner
++    QPointer<ImagingPlanner> self(this);
+     QFile inputFile(path);
+     if (reset)
+     {
+@@ -3826,7 +3832,11 @@
+                                       .arg(QDir::separator()).arg(match.captured(1));
+                     }
+                     if (catFullPath != path)
++                    {
+                         loadCatalogFromFile(catFullPath, false);
++                        if (self.isNull())
++                            return;
++                    }
+                 }
+                 continue;
+             }
+@@ -3894,6 +3904,8 @@
+                 DPRINTF(stderr, "No catalog image for %s\n", name.toLatin1().data());
+             }
+             QCoreApplication::processEvents();
++            if (self.isNull())
++                return;
+         }
+         inputFile.close();
+ 
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/kstars/tools/scriptbuilder.cpp kstars/kstars/tools/scriptbuilder.cpp
+--- kstars_stable/kstars/tools/scriptbuilder.cpp	2026-12-01 07:12:25.000000000 +0000
++++ kstars/kstars/tools/scriptbuilder.cpp	2026-12-09 08:37:29.748416122 +0000
+@@ -1605,8 +1605,10 @@
+         else if (sf->name() == "loadColorScheme")
+         {
+             sb->ArgStack->setCurrentWidget(argLoadColorScheme);
+-            argLoadColorScheme->SchemeList->setCurrentItem(
+-                argLoadColorScheme->SchemeList->findItems(sf->argVal(0).remove('\"'), Qt::MatchExactly).at(0));
++            // A newly added function has no scheme name yet, and a loaded script may name a
++            // scheme that no longer exists: select nothing in both cases.
++            const auto schemes = argLoadColorScheme->SchemeList->findItems(sf->argVal(0).remove('\"'), Qt::MatchExactly);
++            argLoadColorScheme->SchemeList->setCurrentItem(schemes.isEmpty() ? nullptr : schemes.first());
+         }
+         else if (sf->name() == "stop")
+         {
+diff -urN '--exclude=.git*' '--exclude=po' '--exclude=Tests' '--exclude=LICENSES' kstars_stable/tools/generate_blog_post.py kstars/tools/generate_blog_post.py
+--- kstars_stable/tools/generate_blog_post.py	2026-12-01 07:12:26.000000000 +0000
++++ kstars/tools/generate_blog_post.py	2026-12-09 08:37:30.780029174 +0000
+@@ -37,7 +37,7 @@
+   # All options combined
+   python generate_blog_post.py \
+       --from-ref stable-3.8.2 --to-ref stable-3.8.3 --version 3.8.3 \
+-      --llm claude --model claude-sonnet-4-5 \
++      --llm claude --model claude-sonnet-5-5 \
+       --format html \
+       --instructions "Keep intro under 3 sentences. Highlight Christian Kemper's Mount Modeler work." \
+       --output blog-3.8.3.html
+@@ -610,7 +610,7 @@
+     return prompt
+ 
+ 
+-def generate_with_claude(prompt, model="claude-sonnet-4-5"):
++def generate_with_claude(prompt, model="claude-sonnet-5-5"):
+     """Generate text using the Anthropic Claude API."""
+     try:
+         import anthropic
+@@ -633,12 +633,27 @@
+     client = anthropic.Anthropic(api_key=api_key)
+     print(f"[INFO] Sending request to Claude ({model})...", file=sys.stderr)
+ 
+-    message = client.messages.create(
++    # Stream so a large max_tokens doesn't hit the SDK's HTTP timeout. Newer
++    # models think by default, and thinking tokens count against max_tokens.
++    with client.messages.stream(
+         model=model,
+-        max_tokens=4096,
++        max_tokens=64000,
+         messages=[{"role": "user", "content": prompt}],
+-    )
+-    return message.content[0].text
++    ) as stream:
++        message = stream.get_final_message()
++
++    if message.stop_reason == "refusal":
++        print("[ERROR] Claude declined the request (stop_reason: refusal).", file=sys.stderr)
++        sys.exit(1)
++    if message.stop_reason == "max_tokens":
++        print("[WARN] Output hit max_tokens and may be truncated.", file=sys.stderr)
++
++    # The response may start with thinking blocks; keep only the text blocks.
++    text = "".join(block.text for block in message.content if block.type == "text")
++    if not text.strip():
++        print("[ERROR] Claude returned no text content.", file=sys.stderr)
++        sys.exit(1)
++    return text
+ 
+ 
+ def generate_with_ollama(prompt, model="llama3.2"):
+@@ -744,8 +759,8 @@
+     )
+     parser.add_argument(
+         "--model",
+-        default="claude-sonnet-4-5",
+-        help="Claude model name. Default: claude-sonnet-4-5",
++        default="claude-sonnet-5-5",
++        help="Claude model name. Default: claude-sonnet-5-5",
+     )
+     parser.add_argument(
+         "--ollama-model",
